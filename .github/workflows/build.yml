@@ -7,7 +7,7 @@ on:
       - upcoming
       - eternal-rune-dev
   pull_request:
-  workflow_dispath:
+  workflow_dispatch:
 
 env:
   GAME_REVISION: 0
