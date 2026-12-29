@@ -3,6 +3,7 @@
 ## Unreleased — Task 001
 
 - Added contributor instructions and a [design index](README.md) with topic notes, open decisions and a roadmap.
+- Documented the [fork AI policy](AI_POLICY.md) and preserved upstream submission restrictions.
 - Preserved the original master design and game behavior.
 
 ## Earlier development branch changes

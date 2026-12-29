@@ -6,7 +6,7 @@
 - Check `git status --short` and preserve existing changes, local ROMs and saves.
 - Read the [master development bible](docs/eternal-rune/MASTER_DESIGN.md) and the relevant [topic notes](docs/eternal-rune/README.md). Treat goals as design intent. Verify implementation separately in the source.
 - Keep unresolved choices marked **Pending**. If sources conflict, record the conflict and seek a decision before implementing it. Update the relevant notes and changelog when decisions change.
-- Review [CONTRIBUTING.md](CONTRIBUTING.md) before submission. Its AI policy prohibits AI-assisted contributions. Keep AI-assisted drafts local unless the fork maintainer explicitly permits them for this fork.
+- Follow the [fork AI policy](docs/eternal-rune/AI_POLICY.md). AI assistance is authorised inside this fork only. Never send AI-assisted contributions or reviewer communications upstream.
 
 ## Build from the repository root
 

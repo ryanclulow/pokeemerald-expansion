@@ -13,3 +13,5 @@ Start with the [master development bible](MASTER_DESIGN.md). It records the visi
 | [Post-game](POST_GAME.md) | Underground adventure and optional content |
 
 Use the [development roadmap](ROADMAP.md) for outstanding work and the [changelog](CHANGELOG.md) for recorded changes. See [AGENTS.md](../../AGENTS.md) for build and verification instructions.
+
+See the [fork AI policy](AI_POLICY.md) for permitted assistance, upstream restrictions and attribution.
