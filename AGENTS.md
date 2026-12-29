@@ -21,3 +21,9 @@ Run `make -j"$(nproc)" -O all` on Linux to produce `pokeemerald.gba`. Reduce the
 - Check the diff against the development base and run `git diff --check` before staging. For documentation, verify relative links and check decisions against the bible.
 - For game changes, build the ROM and run relevant regression tests. For example, use `make check TESTS="Spikes"` for Spikes and `make -j3 check` for the full suite. Add coverage following the [testing guide](docs/tutorials/how_to_testing_system.md).
 - Exercise affected player paths in an emulator when automated tests do not cover them. Report commands, results, skipped checks and blockers in the review notes.
+
+## Build and distribution safety
+
+- Follow the [workflow audit and merge procedure](docs/eternal-rune/BUILD_SAFETY.md) before updating branches with old workflows, requesting review or merging. Obtain explicit owner approval for each merge.
+- Keep ROMs and playable binaries local or on ephemeral build runners. Never publish them through artifacts, releases, Pages, caches, logs or commits. Cache only the named host tools. Review workflow and build-script changes before pushing, including upstream imports.
+- Include new documentation pages in [the book index](docs/SUMMARY.md) and run `.github/docs_validate/inclusive_summary.py` from the root. Confirm the CI build and test jobs remain intact.

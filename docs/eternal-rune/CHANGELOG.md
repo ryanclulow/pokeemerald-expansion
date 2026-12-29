@@ -1,5 +1,10 @@
 # Eternal Rune changelog
 
+## Unreleased — Task 001A
+
+- Removed the automatic Emerald ROM upload, limited CI token access and retained builds and tests.
+- Added the [workflow audit and merge procedure](BUILD_SAFETY.md) and indexed the project pages for documentation validation.
+
 ## Unreleased — Task 001
 
 - Added contributor instructions and a [design index](README.md) with topic notes, open decisions and a roadmap.
