@@ -1,6 +1,6 @@
 # Development roadmap
 
-All eleven specifications are documented. The [audit](DESIGN_AUDIT.md) and [capacity report](CAPACITY.md) inform these gates. [Task 003](TASK_003.md) is a proposal pending authorisation. Use separate reviewed changes for each independent increment. Preserve a working baseline and report test failures at each gate.
+All eleven specifications are documented. The [audit](DESIGN_AUDIT.md) and [capacity report](CAPACITY.md) inform these gates. [Task 003A](TASK_003.md) implements versioned state and strict trainer lookup for review. The next gate is 003B selection and battle entry. Use separate reviewed changes for each independent increment. Preserve a working baseline and report test failures at each gate.
 
 ## Exit checks by milestone
 

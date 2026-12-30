@@ -14,7 +14,7 @@
 | Story evolutions | Custom, pokemon.c GetEvolutionTargetSpecies and include/constants/pokemon.h | Require chapter, level and item together, test alternate triggers and delayed evolution | High, bypass or missed move | Small code and data / unlock flags | 3,6 |
 | Unique items | Custom, item.c, item_use.c and data/items.h include scrolls | Author solar, lunar and Core entries with recovery and atomic use | High, loss or reuse | Labels, icons / pocket, issued and consumed state | 3,6 |
 | Silvally | Present, form_change_tables.h contains RKS hold changes, include/constants/items.h has 17 Memories | Distribute all, verify Multi-Attack after swap and removal | Medium, stale form | Existing / held and bag items | 6 |
-| Difficulty persistence | Configure plus custom UI, difficulty.c and include/config/battle.h | Bind nonzero audited variable after new-game init and map three labels | High, unset zero selects Easy when bound | Menu / versioned mode | 3 |
+| Difficulty persistence | Configure plus custom UI, difficulty.c and include/config/battle.h | 003A stores a versioned mode separately. Bind the opening UI in 003B | High, unset zero selects Easy when bound | Menu / versioned mode | 3 |
 | Trainer variants | Configure, data/trainers.party and difficulty.c | Generate each tier, forbid unnoticed Normal fallback on bosses | Medium, party lookup and nine spare IDs | Party rows / share defeat bit by identity | 3–7 |
 | Advanced AI | Configure, battle_ai_main.c and battle_ai_switch.c | Test flags, switches, priority and setup with actual parties | High, bad decisions or slow turns | Logic and test data / existing | 3–7 |
 | Solo evolutions | Mixed, item_use.c and species_info/gen_1_families.h include Linking Cord | Audit conditional evolutions and implement missing solo paths | Medium, trade-only branches | Conditions and items / inventory | 3–6 |
@@ -40,7 +40,7 @@
 
 ## Cross-system limits
 
-The Emerald difficulty enum is Easy, Normal, Hard plus a testing-only entry. `B_VAR_DIFFICULTY` defaults to zero and returns Normal. Once enabled, a zero-filled variable instead reads Easy. Missing trainer variants explicitly fall back to Normal. The [Task 003 plan](TASK_003.md) treats these as separate tests. `B_VAR_NO_BAG_USE` is unbound. Existing coarse restrictions do not specify a partial healing limit. `B_EXP_CAP_TYPE` and level caps are off. `I_EXP_SHARE_FLAG` is zero and the item uses Gen 5 mode. These defaults do not implement the approved settings.
+The Emerald difficulty enum is Easy, Normal, Hard plus a testing-only entry. `B_VAR_DIFFICULTY` defaults to zero and returns Normal. Once enabled, a zero-filled variable instead reads Easy. Missing trainer variants explicitly fall back to Normal. The [003A API](TASK_003.md) isolates unset and rejects missing rows. Battle integration is pending. `B_VAR_NO_BAG_USE` is unbound. Existing coarse restrictions do not specify a partial healing limit. `B_EXP_CAP_TYPE` and level caps are off. `I_EXP_SHARE_FLAG` is zero and the item uses Gen 5 mode. These defaults do not implement the approved settings.
 
 The victory-catch flags in include/config/battle.h prompt after defeat. They do not themselves implement the separate, optional, retryable Eternyx encounter. The standard tutorial controller is likewise only a precedent. Test the scripted rescue without routing through an ordinary tutorial. Inspect release-specific switches and test overrides separately before shipping.
 
