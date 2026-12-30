@@ -20,7 +20,7 @@ Eleven specifications are consolidated for owner review. The [executive summary]
 - [Expert move compatibility](BATTLE_REVIEW.md)
 - [Measured technical capacity](CAPACITY.md)
 - [Feature feasibility matrix](FEASIBILITY.md)
-- [Proposed Task 003](TASK_003.md)
+- [Task 003 foundations and proposal](TASK_003.md)
 - [Validation report](VALIDATION.md)
 
 ## Design reference
@@ -274,7 +274,7 @@ Use [HM-free traversal](GAMEPLAY_SYSTEMS.md) with unlock, permission and party c
 
 **Pending** — Enforcement details, other training aids, cosmetics and automated challenge modes. No automatic scaling is authorised. Detailed Trainer configurations are delegated. Major creative or balance changes return to the owner.
 
-The [roadmap](ROADMAP.md) covers milestones 0–10. The [technical register](TECHNICAL_REQUIREMENTS.md) includes all nine starter and difficulty combinations. The [Eternyx specification](MYTHICAL_GUARDIAN.md) now governs the guardian’s design. Task 002 is prepared for review. Merge and implementation await the owner.
+The [roadmap](ROADMAP.md) covers milestones 0–10. The [technical register](TECHNICAL_REQUIREMENTS.md) includes all nine starter and difficulty combinations. The [Eternyx specification](MYTHICAL_GUARDIAN.md) now governs the guardian’s design. Task 002 merged in PR #2. [Task 003A](TASK_003.md) implements the first technical foundations for review.
 
 ## 12.1 Documentation maintenance
 

@@ -1,6 +1,11 @@
 # Eternal Rune changelog
 
-## Unreleased — Task 002 (ready for owner review)
+## Unreleased — Task 003A
+
+- Added [versioned difficulty storage](TECHNICAL_REQUIREMENTS.md), one-time confirmation and strict trainer and partner lookup. The inherited opening still leaves the mode unset.
+- Guarded save loading and writes against unsupported state and damaged sectors. Added disposable flash and trainer checks. See [validation](VALIDATION.md).
+
+## Task 002 (merged)
 
 - Incorporated owner approvals for roster targets, Noivern, completion, early habitats, difficulty, party XP, shiny odds, traversal, in-game guidance, solo evolution, Mega timing and save safety. Updated the Task 003 proposal and kept encounter allocation open.
 - Consolidated eleven specifications. Added the [audit](DESIGN_AUDIT.md), decision registers, roster and move evidence, [capacity](CAPACITY.md), [feature matrix](FEASIBILITY.md), [next task proposal](TASK_003.md) and [validation](VALIDATION.md). No gameplay changes or ID allocations.

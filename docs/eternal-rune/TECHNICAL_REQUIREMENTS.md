@@ -199,3 +199,26 @@ Use the [asset register, capacity questions and test checklist](MYTHICAL_GUARDIA
 Support new Eternal Rune playthroughs. Original Emerald save compatibility is unnecessary. Maintain separate development fixtures and preserve backup sectors exclusively for recovery. Never interpret the backup as a second campaign. Resolve the [SaveBlock3 checksum concern](CAPACITY.md) before placing critical progression there.
 
 For Task 003, design an explicit format identity and version before storing new fields. Distinguish blank storage from unsupported, newer, corrupt or interrupted saves. Refuse unsafe loads with clear recovery information. Never silently overwrite, reinterpret or corrupt incompatible data. Test future Eternal Rune migrations on copies, validate the result before committing it, retain a recoverable source and verify failure leaves the original intact. Confirm old and current version behaviour on every layout change.
+
+## Task 003A allocation register • Emerald
+
+Owner authorisation extends the investigation in [Task 003](TASK_003.md) to implementation of the following two persistent words. No new flags, trainer IDs or structural fields. The ARM layout places both in the second main chunk of SaveBlock1 (logical sector 2), within the existing checksum.
+
+| Owner | Variable | Block offset | Contract |
+| --- | --- | --- | --- |
+| Save format | VAR_ER_FORMAT, 0x40FB (16635) | 5522 | 0x4552 identifies Eternal Rune (ER) |
+| Playthrough | VAR_ER_MODE, 0x40FC (16636) | 5524 | High byte version 1, low byte 0 unset, 1 Normal, 2 Difficult, 3 Expert |
+
+NewGameInitData owns initialisation after event reset. Confirmation may change unset once. Map changes and daily resets must preserve both. Reject missing magic, older or newer versions and unrecognised modes. No migration is authorised. Roll back code and restore a matching pre-change fixture together. Never open a new fixture with an older writable build.
+
+Before allocation, searches of C, headers, scripts, configuration, party sources, assembly, JSON and tests for both names, hex, decimal and VARS_START offsets found only the two unused Emerald declarations and separate FRLG definitions. Direct vars array users include contest graphics and fan club data elsewhere. Map temporaries end at 0x400F, special and testing vars start at 0x8000 and 0x9000. Debug editors and computed script operands can still address arbitrary variables. Repeat the audit on config or generator changes. Do not bind B_VAR_DIFFICULTY to the encoded word.
+
+| Future state | Allocation deferred until its owning feature |
+| --- | --- |
+| Legendary starter and companions | One choice plus receipt phase, derive companion assignments from the approved matrix |
+| Unique items and evolution | Track irreversible receipt separately from possession, derive eligibility from chapter, level and item where possible |
+| Field abilities and story | Audit badge permissions and party compatibility before adding unlocks, use chapter variables for mutually exclusive states |
+| Eternyx and Echo Trial | Distinguish encounter, restoration, capture, trial completion and one-time conversion |
+| New Game Plus | Separate versioned carryover review and recovery tests before any reset |
+
+No numeric reservations in these future rows. Exclude temporary, trainer, system, daily and special flags from general allocation. The backup remains a recovery copy of the same campaign.

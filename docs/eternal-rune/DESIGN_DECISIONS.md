@@ -32,8 +32,8 @@ Specification 10 §32 · Each decision links to its detailed document. Timing is
 
 | Decision and reference | Current proposal | Status | Dependency | Resolve by |
 | --- | --- | --- | --- | --- |
-| [Save versioning](TASK_003.md) | Version format, safe rejection and migration tests | Engineering pending | Integrity audit and separate fixtures | 003A |
-| [Trainer IDs and modes](FEASIBILITY.md) | Audit retiring old IDs before extending defeat storage | Technical review | Save layout and generator mapping | 003A–B |
+| [Save versioning](TASK_003.md) | Version 1 implemented, future migration pending | Review | Separate fixtures and integrity checks | Before format changes |
+| [Trainer IDs and modes](FEASIBILITY.md) | Strict lookup implemented, retirement audit still required per ID | Technical review | Verify battle entry and generated variants | 003B |
 | [Opening](STORY.md) | Finn’s scripted intervention, attacker and script open | Scene approved | Empty-party test and lab access | 4B |
 | [Early encounters](REGIONAL_POKEDEX.md) | Habitats and balanced rates for all 18 types | Placement pending | Playtest Aron, Swinub and Applin before Rowan | 4D |
 | [Boss legality](BATTLE_REVIEW.md) | Verify Water Pulse on Pincurchin or propose legal coverage | Evidence missing | Generation policy | Before Tessa |

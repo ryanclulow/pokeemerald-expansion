@@ -3,6 +3,7 @@
 #include "gba/flash_internal.h"
 #include "fieldmap.h"
 #include "save.h"
+#include "eternal_rune.h"
 #include "task.h"
 #include "decompress.h"
 #include "load_save.h"
@@ -480,7 +481,15 @@ static u8 TryLoadSaveSlot(u16 sectorId, struct SaveSectorLocation *locations)
     else
     {
         status = GetSaveValidStatus(locations);
-        CopySaveSlotData(FULL_SAVE_SLOT, locations);
+        if (status == SAVE_STATUS_OK || status == SAVE_STATUS_ERROR)
+        {
+            if (CopySaveSlotData(FULL_SAVE_SLOT, locations) != SAVE_STATUS_OK)
+                return SAVE_STATUS_CORRUPT;
+#if !IS_FRLG
+            if (GetRuneMode() == RUNE_INVALID)
+                return SAVE_STATUS_INCOMPATIBLE;
+#endif
+        }
     }
 
     return status;
@@ -499,6 +508,8 @@ static u8 CopySaveSlotData(u16 sectorId, struct SaveSectorLocation *locations)
         ReadFlashSector(i + slotOffset, gReadWriteSector);
 
         id = gReadWriteSector->id;
+        if (id >= NUM_SECTORS_PER_SLOT || gReadWriteSector->counter != gSaveCounter)
+            return SAVE_STATUS_CORRUPT;
         if (id == 0)
             gLastWrittenSector = i;
 
@@ -512,82 +523,59 @@ static u8 CopySaveSlotData(u16 sectorId, struct SaveSectorLocation *locations)
                 ((u8 *)locations[id].data)[j] = gReadWriteSector->data[j];
             CopyToSaveBlock3(id, gReadWriteSector);
         }
+        else
+        {
+            return SAVE_STATUS_CORRUPT;
+        }
     }
 
     return SAVE_STATUS_OK;
 }
 
+// Only erased flash is empty. A torn signature must not grant overwrite permission.
+static bool32 IsErasedSector(const struct SaveSector *sector)
+{
+    const u8 *bytes = (const u8 *)sector;
+    for (u32 i = 0; i < sizeof(*sector); i++)
+        if (bytes[i] != 0xFF)
+            return FALSE;
+    return TRUE;
+}
+
+static u8 InspectSaveSlot(const struct SaveSectorLocation *locations, u32 slot, u32 *counter)
+{
+    u32 valid = 0;
+    bool32 empty = TRUE;
+
+    for (u32 i = 0; i < NUM_SECTORS_PER_SLOT; i++)
+    {
+        ReadFlashSector(i + slot * NUM_SECTORS_PER_SLOT, gReadWriteSector);
+        if (empty && IsErasedSector(gReadWriteSector))
+            continue;
+        empty = FALSE;
+
+        u16 id = gReadWriteSector->id;
+        if (gReadWriteSector->signature != SECTOR_SIGNATURE || id >= NUM_SECTORS_PER_SLOT
+         || gReadWriteSector->counter % NUM_SAVE_SLOTS != slot
+         || (valid && gReadWriteSector->counter != *counter)
+         || CalculateChecksum(gReadWriteSector->data, locations[id].size) != gReadWriteSector->checksum)
+            return SAVE_STATUS_ERROR;
+
+        *counter = gReadWriteSector->counter;
+        valid |= 1u << id;
+    }
+
+    if (empty)
+        return SAVE_STATUS_EMPTY;
+    return valid == (1u << NUM_SECTORS_PER_SLOT) - 1 ? SAVE_STATUS_OK : SAVE_STATUS_ERROR;
+}
+
 static u8 GetSaveValidStatus(const struct SaveSectorLocation *locations)
 {
-    u16 i;
-    u16 checksum;
     u32 saveSlot1Counter = 0;
     u32 saveSlot2Counter = 0;
-    u32 validSectorFlags = 0;
-    bool8 signatureValid = FALSE;
-    u8 saveSlot1Status;
-    u8 saveSlot2Status;
-
-    // Check save slot 1
-    for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
-    {
-        ReadFlashSector(i, gReadWriteSector);
-        if (gReadWriteSector->signature == SECTOR_SIGNATURE)
-        {
-            signatureValid = TRUE;
-            checksum = CalculateChecksum(gReadWriteSector->data, locations[gReadWriteSector->id].size);
-            if (gReadWriteSector->checksum == checksum)
-            {
-                saveSlot1Counter = gReadWriteSector->counter;
-                validSectorFlags |= 1 << gReadWriteSector->id;
-            }
-        }
-    }
-
-    if (signatureValid)
-    {
-        if (validSectorFlags == (1 << NUM_SECTORS_PER_SLOT) - 1)
-            saveSlot1Status = SAVE_STATUS_OK;
-        else
-            saveSlot1Status = SAVE_STATUS_ERROR;
-    }
-    else
-    {
-        // No sectors in slot 1 have the correct signature, treat it as empty
-        saveSlot1Status = SAVE_STATUS_EMPTY;
-    }
-
-    validSectorFlags = 0;
-    signatureValid = FALSE;
-
-    // Check save slot 2
-    for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
-    {
-        ReadFlashSector(i + NUM_SECTORS_PER_SLOT, gReadWriteSector);
-        if (gReadWriteSector->signature == SECTOR_SIGNATURE)
-        {
-            signatureValid = TRUE;
-            checksum = CalculateChecksum(gReadWriteSector->data, locations[gReadWriteSector->id].size);
-            if (gReadWriteSector->checksum == checksum)
-            {
-                saveSlot2Counter = gReadWriteSector->counter;
-                validSectorFlags |= 1 << gReadWriteSector->id;
-            }
-        }
-    }
-
-    if (signatureValid)
-    {
-        if (validSectorFlags == (1 << NUM_SECTORS_PER_SLOT) - 1)
-            saveSlot2Status = SAVE_STATUS_OK;
-        else
-            saveSlot2Status = SAVE_STATUS_ERROR;
-    }
-    else
-    {
-        // No sectors in slot 2 have the correct signature, treat it as empty.
-        saveSlot2Status = SAVE_STATUS_EMPTY;
-    }
+    u8 saveSlot1Status = InspectSaveSlot(locations, 0, &saveSlot1Counter);
+    u8 saveSlot2Status = InspectSaveSlot(locations, 1, &saveSlot2Counter);
 
     if (saveSlot1Status == SAVE_STATUS_OK && saveSlot2Status == SAVE_STATUS_OK)
     {
@@ -710,11 +698,23 @@ static void UpdateSaveAddresses(void)
     }
 }
 
+static bool32 CanWriteSave(void)
+{
+#if !IS_FRLG
+    if (gSaveFileStatus == SAVE_STATUS_INCOMPATIBLE || gSaveFileStatus == SAVE_STATUS_CORRUPT
+     || GetRuneMode() == RUNE_INVALID)
+        return FALSE;
+#endif
+    return gFlashMemoryPresent == TRUE;
+}
+
 u8 HandleSavingData(u8 saveType)
 {
     u8 i;
     u32 *backupVar = gTrainerHillVBlankCounter;
 
+    if (!CanWriteSave())
+        return SAVE_STATUS_ERROR;
     gTrainerHillVBlankCounter = NULL;
     UpdateSaveAddresses();
     switch (saveType)
@@ -772,7 +772,7 @@ u8 HandleSavingData(u8 saveType)
 
 u8 TrySavingData(u8 saveType)
 {
-    if (gFlashMemoryPresent != TRUE)
+    if (!CanWriteSave())
     {
         gSaveAttemptStatus = SAVE_STATUS_ERROR;
         return SAVE_STATUS_ERROR;
@@ -794,7 +794,7 @@ u8 TrySavingData(u8 saveType)
 
 bool8 LinkFullSave_Init(void)
 {
-    if (gFlashMemoryPresent != TRUE)
+    if (!CanWriteSave())
         return TRUE;
     UpdateSaveAddresses();
     CopyPartyAndObjectsToSave();
@@ -804,6 +804,9 @@ bool8 LinkFullSave_Init(void)
 
 bool8 LinkFullSave_WriteSector(void)
 {
+    if (!CanWriteSave())
+        return TRUE;
+
     u8 status = HandleWriteIncrementalSector(NUM_SECTORS_PER_SLOT, gRamSaveSectorLocations);
     if (gDamagedSaveSectors)
         DoSaveFailedScreen(SAVE_NORMAL);
@@ -819,6 +822,9 @@ bool8 LinkFullSave_WriteSector(void)
 
 bool8 LinkFullSave_ReplaceLastSector(void)
 {
+    if (!CanWriteSave())
+        return TRUE;
+
     HandleReplaceSectorAndVerify(NUM_SECTORS_PER_SLOT, gRamSaveSectorLocations);
     if (gDamagedSaveSectors)
         DoSaveFailedScreen(SAVE_NORMAL);
@@ -827,6 +833,9 @@ bool8 LinkFullSave_ReplaceLastSector(void)
 
 bool8 LinkFullSave_SetLastSectorSignature(void)
 {
+    if (!CanWriteSave())
+        return TRUE;
+
     CopySectorSignatureByte(NUM_SECTORS_PER_SLOT, gRamSaveSectorLocations);
     if (gDamagedSaveSectors)
         DoSaveFailedScreen(SAVE_NORMAL);
@@ -835,7 +844,7 @@ bool8 LinkFullSave_SetLastSectorSignature(void)
 
 bool8 WriteSaveBlock2(void)
 {
-    if (gFlashMemoryPresent != TRUE)
+    if (!CanWriteSave())
         return TRUE;
 
     UpdateSaveAddresses();
@@ -853,6 +862,9 @@ bool8 WriteSaveBlock2(void)
 // It returns TRUE when finished.
 bool8 WriteSaveBlock1Sector(void)
 {
+    if (!CanWriteSave())
+        return TRUE;
+
     bool32 finished = FALSE;
     u16 sectorId = ++gIncrementalSectorId; // Because WriteSaveBlock2 will have been called prior, this will be SECTOR_ID_SAVEBLOCK1_START
     if (sectorId <= SECTOR_ID_SAVEBLOCK1_END)
@@ -892,7 +904,8 @@ u8 LoadGameSave(u8 saveType)
     case SAVE_NORMAL:
     default:
         status = TryLoadSaveSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
-        CopyPartyAndObjectsFromSave();
+        if (status == SAVE_STATUS_OK || status == SAVE_STATUS_ERROR)
+            CopyPartyAndObjectsFromSave();
         gSaveFileStatus = status;
         gGameContinueCallback = NULL;
         break;
@@ -923,7 +936,9 @@ u16 GetSaveBlocksPointersBaseOffset(void)
     if (gFlashMemoryPresent != TRUE)
         return 0;
     UpdateSaveAddresses();
-    GetSaveValidStatus(gRamSaveSectorLocations);
+    u8 status = GetSaveValidStatus(gRamSaveSectorLocations);
+    if (status != SAVE_STATUS_OK && status != SAVE_STATUS_ERROR)
+        return 0;
     slotOffset = NUM_SECTORS_PER_SLOT * (gSaveCounter % NUM_SAVE_SLOTS);
     for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
     {
@@ -968,7 +983,7 @@ u32 TryWriteSpecialSaveSector(u8 sector, u8 *src)
     u8 *savData;
     void *savDataBuffer;
 
-    if (sector != SECTOR_ID_TRAINER_HILL && sector != SECTOR_ID_RECORDED_BATTLE)
+    if (!CanWriteSave() || (sector != SECTOR_ID_TRAINER_HILL && sector != SECTOR_ID_RECORDED_BATTLE))
         return SAVE_STATUS_ERROR;
 
     savDataBuffer = &gSaveDataBuffer;

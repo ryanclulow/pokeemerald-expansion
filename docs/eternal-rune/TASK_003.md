@@ -1,6 +1,17 @@
 # Task 003 proposal • Persistent starter and difficulty foundation
 
-**Awaiting owner approval.** Target the smallest testable core for [milestone 4](ROADMAP.md). A controlled development entry point and fixtures are sufficient. Do not build the region, final encounters, global species changes, New Game Plus or full battle policies here.
+**003A implemented for review.** The owner extended the original investigation below to authorise persistent mode storage and bounded lookup after the audit. This brings forward the mode API and row mapping from B. The rest of B–F remains proposed. See the [allocation register](TECHNICAL_REQUIREMENTS.md) and [test record](VALIDATION.md).
+
+## Implemented contract
+
+- New Emerald games start at version 1, unset. The future opening must call ConfirmRuneMode only on confirmation, before any battle or progression. Cancellation leaves unset. Invalid state blocks saving. Debug and raw variable writes bypass the API and are outside normal play.
+- GetRuneTrainer takes one logical opponent ID or an encoded partner ID and a validated mode. Normal, Difficult and Expert explicitly select the Normal, Easy and Hard generator keys respectively. The Easy key carries no difficulty policy. trainerproc defaults an omitted key to Normal. Its designated rows do not require numeric ordering. Scripts increment and decrement numeric indices, and inherited lookups fall back to Normal, so the new API stays separate. B_VAR_DIFFICULTY remains unbound in production. No automatic battle changes.
+- Missing, empty, oversized and out-of-range configurations return NULL. The future battle entry must refuse the encounter on NULL, preflight all three rows for bosses, and use the same row for party, items, AI and partner. Never pass the encoded mode word to the inherited indexer. The inherited helper can still substitute Normal. No production bosses are registered yet.
+- Emerald uses 855 indexed entries including sentinel zero. Battle setup uses 0x500 + ID regardless of row. IDs 855–863 remain the nine possible append positions before system flags at 0x860. Encoded partners above base 864 are separate. No bitmap, flag shifts, ID changes or retirements. Before reuse, trace the individual ID through scripts including raw operands, rematches, overrides, slides, debug, tests, generated parties and persistent defeat state. Migrate or reject older saves that could carry the old bit. Consider a separately versioned bitmap only if audited reuse and spare IDs cannot meet demand.
+
+## Original proposal
+
+Target the smallest testable core for [milestone 4](ROADMAP.md). A controlled development entry point and fixtures are sufficient. Do not build the region, final encounters, global species changes, New Game Plus or full battle policies here.
 
 ## Entry conditions
 

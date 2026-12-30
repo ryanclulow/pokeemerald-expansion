@@ -1,4 +1,5 @@
 #include "global.h"
+#include "eternal_rune.h"
 #include "clock.h"
 #include "new_game.h"
 #include "random.h"
@@ -184,6 +185,9 @@ void NewGameInitData(void)
     PlayTimeCounter_Reset();
     ClearPokedexFlags();
     InitEventData();
+#if !IS_FRLG
+    InitRuneState();
+#endif
     ClearTVShowData();
     ResetGabbyAndTy();
     ClearSecretBases();

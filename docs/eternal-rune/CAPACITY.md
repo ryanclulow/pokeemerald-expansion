@@ -85,3 +85,16 @@ Measured using a disposable ARM compilation to assembly of integer sizeof values
 ### Integrity warning
 
 In src/save.c the sector writes call CopyFromSaveBlock3 separately, then CalculateChecksum(data, size). Read verification uses the main data and locations[id].size. These checks do not cover the separate saveBlock3Chunk. Do not entrust irreversible grants or resets to block 3 without an integrity and recovery design. Enabling USE_DEXNAV_SEARCH_LEVELS would itself request NUM_SPECIES bytes in include/global.h, leaving little of that apparent margin.
+
+## Task 003A • default Emerald
+
+Measured from the clean development base 043c53ed7a and the [003A build](VALIDATION.md) with the same ARM GCC 14.2.1 toolchain. Linked span includes RAM initialisers. The padded image is still 32 MiB.
+
+| Bytes | Before | After | Change |
+| --- | ---: | ---: | ---: |
+| Linked ROM | 27,102,352 | 27,103,128 | +776 |
+| ROM remaining | 6,452,080 | 6,451,304 | −776 |
+| Static EWRAM | 226,992 | 226,992 | 0 |
+| Static IWRAM | 28,016 | 28,016 | 0 |
+
+The exclusive ROM end moved from 0x099D8C90 to 0x099D8F98. SaveBlocks 1/2/3 and PC storage remain 15,568 / 3,884 / 4 / 34,144 bytes. Two existing words now have [owners](TECHNICAL_REQUIREMENTS.md), leaving 20 labelled unused Emerald variables. No flag or trainer growth. Static margins still include no allowance for stack peaks, heap fragmentation or scene-specific demands. Profile on hardware or an emulator before escalating content.

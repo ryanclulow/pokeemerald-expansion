@@ -257,7 +257,12 @@ static const u32 sBirchSpeechBgMap[] = INCGFX_U32("graphics/birch_speech/map.bin
 static const u16 sBirchSpeechBgGradientPal[] = INCGFX_U16("graphics/birch_speech/bg2.pal", ".gbapal");
 
 static const u8 gText_SaveFileCorrupted[] = _("The save file is corrupted. The\nprevious save file will be loaded.");
+#if !IS_FRLG
+static const u8 sRuneUnsupported[] = _("Unsupported save or invalid mode.\nBack up file. Use a fresh save.");
+static const u8 sRuneDamaged[] = _("Save damaged. Keep the file.\nRestore a backup and restart.");
+#else
 static const u8 gText_SaveFileErased[] = _("The save file has been erased\ndue to corruption or damage.");
+#endif
 static const u8 gJPText_No1MSubCircuit[] = _("1Mサブきばんが ささっていません！");
 static const u8 gText_BatteryRunDry[] = _("The internal battery has run dry.\nThe game can be played.\pHowever, clock-based events will\nno longer occur.");
 
@@ -666,11 +671,19 @@ static void Task_MainMenuCheckSaveFile(u8 taskId)
                 tMenuType++;
             gTasks[taskId].func = Task_MainMenuCheckBattery;
             break;
+#if !IS_FRLG
+        case SAVE_STATUS_INCOMPATIBLE:
+        case SAVE_STATUS_CORRUPT:
+            CreateMainMenuErrorWindow(gSaveFileStatus == SAVE_STATUS_CORRUPT ? sRuneDamaged : sRuneUnsupported);
+            gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
+            return;
+#else
         case SAVE_STATUS_CORRUPT:
             CreateMainMenuErrorWindow(gText_SaveFileErased);
             tMenuType = HAS_NO_SAVED_GAME;
             gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
             break;
+#endif
         case SAVE_STATUS_ERROR:
             CreateMainMenuErrorWindow(gText_SaveFileCorrupted);
             gTasks[taskId].func = Task_WaitForSaveFileErrorWindow;
@@ -714,6 +727,10 @@ static void Task_MainMenuCheckSaveFile(u8 taskId)
 static void Task_WaitForSaveFileErrorWindow(u8 taskId)
 {
     RunTextPrinters();
+#if !IS_FRLG
+    if (gSaveFileStatus == SAVE_STATUS_INCOMPATIBLE || gSaveFileStatus == SAVE_STATUS_CORRUPT)
+        return;
+#endif
     if (!IsTextPrinterActiveOnWindow(7) && (JOY_NEW(A_BUTTON)))
     {
         ClearWindowTilemap(7);
