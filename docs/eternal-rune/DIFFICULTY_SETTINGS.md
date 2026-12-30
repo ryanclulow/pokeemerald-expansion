@@ -64,7 +64,7 @@ The project owner has delegated detailed moveset, ability and held-item design t
 
 Normal and Difficult movesets and held items still require detailed design. Do not automatically classify upstream default movesets as the final approved designs.
 
-**Pending** — Exact difficulty selection interface, level caps, EVs, IVs, player item restrictions, AI configuration and difficulty-changing rules remain pending.
+**Pending** — Interface, EVs, IVs and implementation details in §4.
 
 ### Intended ace levels
 
@@ -79,7 +79,7 @@ Normal and Difficult movesets and held items still require detailed design. Do n
 | Morrigan | 57 | 58 | 59 |
 | Draven | 65 | 66 | 67 |
 
-These levels describe opponents. Player caps, obedience, experience scaling and prize money remain **Pending**. See [Gym Leaders](GYM_LEADERS.md) for sets and validation requirements.
+These levels describe opponents. Optional cap thresholds, obedience, experience scaling and prize money remain **Pending**. See [Gym Leaders](GYM_LEADERS.md) for sets and validation requirements.
 
 ## 12. League difficulty progression
 
@@ -98,28 +98,23 @@ This leaves substantial room for post-game progression towards level 100.
 
 These are opponent progression targets, not automatically enforced player level caps.
 
-## 13. Proposed League rules — PENDING FINAL APPROVAL
+## 13. League planning
 
 | Feature | Normal | Difficult | Expert |
 | --- | --- | --- | --- |
 | Elite Four team size | 5 | 5 | 6 |
 | Champion team size | 6 | 6 | 6 |
-| Battle style | Switch | Set | Set |
-| Held items | Selective | Strategic | Competitive |
-| AI | Standard | Advanced | Highest supported |
-| Player bag items during battle | Allowed | Restricted | Disabled |
+| Opponent held item strategy | Selective | Strategic | Competitive |
 | Battle order | Fixed | Fixed | Fixed |
 | Legendary opponents | None | None | None |
 
-**Pending** — The precise Difficult-mode bag restrictions remain undecided.
-
-Specification 10 leaves these restrictions open. Obtain owner approval before enforcing them.
+Apply the approved rules in §4. Detailed opponent loadouts remain working designs.
 
 See [Elite Four](ELITE_FOUR.md) and [Champion Finn](CHAMPION.md).
 
 ---
 
-**Specification 10** · The following sections cover the whole game. Earlier Gym and League tables describe specific encounters. Proposed restrictions await approval. See the [test matrix](TECHNICAL_REQUIREMENTS.md).
+**Specification 10** · The following sections cover the whole game. Earlier Gym and League tables describe specific encounters. The owner’s final rules govern all trainer battles. See the [test matrix](TECHNICAL_REQUIREMENTS.md).
 
 ## 2. Difficulty selection — APPROVED
 
@@ -211,26 +206,26 @@ The owner should not be required to manually approve hundreds of individual move
 
 Major creative decisions and significant balance changes remain subject to owner review.
 
-## 4. Proposed difficulty rules — PENDING
+## 4. Approved difficulty rules
 
-The following represents a working design direction rather than final approved settings.
+Choose at the beginning. Explain the differences and the full-playthrough lock before confirmation. Persist the confirmed choice through losses, resets and reloads.
 
-| Feature | Normal | Difficult | Expert |
+| Rule | Normal | Difficult | Expert |
 | --- | --- | --- | --- |
-| Opponent strategy | Moderate | Advanced | Competitive |
 | Battle style | Switch | Set | Set |
-| Bag items during Trainer battles | Allowed | Restricted | Disabled |
-| Opponent held items | Selective | Strategic | Competitive |
-| Opponent AI | Standard | Advanced | Highest suitable |
-| Gym ace level adjustment | Baseline | +1 | +2 |
+| Player healing items in trainer battles | Allowed | At most two uses per battle | Disabled |
+| Held items | Allowed | Allowed | Allowed |
+| Trainer AI | Standard | Advanced | Advanced |
+| Boss teams | Standard | Stronger | Strategically coordinated |
+| Mandatory caps | No | No | No |
+| Optional caps | Available | Available | Available |
 
-Exact restrictions on healing items and other bag items remain pending.
+### Enforcement proposal for verification before implementation
 
-The exact availability of difficulty changes after starting the adventure remains pending.
-
-Do not assume that difficulty selection must be permanently irreversible.
-
-If difficulty changes are supported, clearly explain their consequences.
+- Apply the player limit only inside trainer battles. Count successful bag uses across the player’s party, including HP recovery, status cures, revives and mixed healing. Count a combined effect once. Ignore cancelled, invalid and failed actions. Reset for each new battle, including retries. Share the counter across player-controlled positions in doubles. Exclude held triggers, ally actions, field use and wild battles. Confirm PP items, scripted exceptions and non-healing bag access before coding. Explain a blocked action without consuming the turn or item.
+- Derive the replacement prompt from the locked mode, overriding the ordinary style preference in eligible singles. Offer Switch only when the opponent replaces a fainted Pokémon and normal switch conditions allow it. Set suppresses that prompt. Preserve voluntary switching, forced replacement and doubles rules.
+- Verify standard trainer flags against the installed AI. Propose the same advanced checks for bad moves, KO opportunities and move viability on Difficult and Expert. Test against fixed scenarios, including immunity, safe KO and doubles targeting. Validate actual flags and trainer overrides before binding. Expert coordination also depends on party design.
+- Verify each rule independently of party selection. The [engine audit](FEASIBILITY.md) identifies configuration gaps. Confirm edge cases and record tested settings before enforcement.
 
 Do not implement automatic difficulty scaling without separate approval.
 
@@ -259,19 +254,11 @@ Avoid excessive mandatory grinding.
 
 These opponent progression targets do not automatically establish player level caps.
 
-## 6. Level caps — PENDING
+## 6. Optional level caps — APPROVED
 
-Level caps may be useful for preserving difficulty and supporting Nuzlocke challenges.
+All three modes offer optional caps independently of difficulty. Proposed behaviour for review before coding follows.
 
-**Potential approaches include**
-
-* Optional hard level caps.
-* Experience restrictions after reaching a cap.
-* Badge-based obedience requirements.
-* Challenge-mode-specific level caps.
-* No enforced caps in standard gameplay.
-
-The exact level-cap system has not been approved.
+Default off. With caps enabled, display the next threshold and limit XP and candy gains at it without reducing existing levels. Check each party member independently with sharing on and off. Keep progression and evolution checks active at the threshold. Update on the relevant badge or story event before the next gated sequence. Permit level 20 for Cosmoem and at least 50 before the northern final choice, including Normal after Astrid’s level-49 ace. Verify level 40 for the other two paths, late returns, delayed choices and retries. Release the cap if a required opportunity would otherwise be blocked. Confirm the threshold table, toggle timing and excess XP policy before implementation.
 
 **Evaluate how each approach interacts with**
 
@@ -283,6 +270,6 @@ The exact level-cap system has not been approved.
 * Post-game progression.
 * New Game Plus.
 
-Do not introduce mandatory level caps without approval.
+Never impose a mandatory cap.
 
 **Proposed Eternyx encounter** — Normal 85, Difficult 90, Expert 95. Apply established rules without artificial stat increases. See [Specification 11 §13](MYTHICAL_GUARDIAN.md).

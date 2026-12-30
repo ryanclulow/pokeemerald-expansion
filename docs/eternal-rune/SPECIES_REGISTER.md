@@ -4,6 +4,8 @@
 
 Zones correspond to [encounter environments](REGION_AND_MAPS.md). The first eight zones are main progression. Traditional families are candidate additions with timing open. The five underground groups are post-game, with Lost City and Deep Ruins pooled as supplied. Ancient Paradox entries are separate proposals. Exclusive rows show **all** paths, only one per run. Ash never gets Cosmog, Cade never gets Kubfu. See [allocation](LEGENDARY_STARTERS.md). Luca always has Charmander. The [Eternyx](MYTHICAL_GUARDIAN.md) encounter follows restoration. Foundation teams, the opening attacker and other unnamed encounters are unresolved.
 
+Early Aron, Swinub and Applin recur as later candidates. Traditional rows are required across the adventure with locations open. Accelgor and Escavalier require new Linking Cord paths alongside the listed baseline triggers.
+
 Evolution is the installed incoming trigger from candidate species, subject to additional conditions, form restrictions and solo review. L means level (0 means conditional), I means item, T trade, S script, B battle, X split. Blank dashes indicate no in-list incoming edge. Check regional conditions before placement, including access from surface Bergmite to Hisuian Avalugg. Evolved regional forms need in-game paths. Starter rules supersede engine defaults. No evolution or encounter table is approved by this comparison.
 
 ## Bramblewick–Mossmere
@@ -70,6 +72,9 @@ Evolution is the installed incoming trigger from candidate species, subject to a
 | 709 | 6 | Trevenant | Phantump | Ghost/Grass | I/T | Morrigan | Candidate |
 | 285 | 3 | Shroomish | Shroomish | Grass | — | — | Candidate |
 | 286 | 3 | Breloom | Shroomish | Grass/Fighting | L23 | — | Candidate |
+| 304 | 3 | Aron | Aron | Steel/Rock | — | — | Required before Rowan |
+| 220 | 2 | Swinub | Swinub | Ice/Ground | — | — | Required before Rowan |
+| 840 | 8 | Applin | Applin | Grass/Dragon | — | — | Required before Rowan |
 
 ## Flintfall
 
@@ -292,7 +297,7 @@ Evolution is the installed incoming trigger from candidate species, subject to a
 | 629 | 5 | Vullaby | Vullaby | Dark/Flying | — | — | Candidate |
 | 630 | 5 | Mandibuzz | Vullaby | Dark/Flying | L54 | Nyra | Candidate |
 | 714 | 6 | Noibat | Noibat | Flying/Dragon | — | — | Candidate |
-| 715 | 6 | Noivern | Noibat | Flying/Dragon | L48 | — | Candidate |
+| 715 | 6 | Noivern | Noibat | Flying/Dragon | L48 | Draven | Candidate |
 | 443 | 4 | Gible | Gible | Dragon/Ground | — | — | Candidate |
 | 444 | 4 | Gabite | Gible | Dragon/Ground | L24 | — | Candidate |
 | 445 | 4 | Garchomp | Gible | Dragon/Ground | L48 | Draven | Candidate |
@@ -391,51 +396,51 @@ Evolution is the installed incoming trigger from candidate species, subject to a
 
 | Nat. | Gen | Species or form | Family | Types | Incoming | Trainer / story | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1 | Bulbasaur | Bulbasaur | Grass/Poison | — | — | Candidate |
-| 2 | 1 | Ivysaur | Bulbasaur | Grass/Poison | L16 | — | Candidate |
-| 3 | 1 | Venusaur | Bulbasaur | Grass/Poison | L32 | — | Candidate |
-| 4 | 1 | Charmander | Charmander | Fire | — | Luca | Candidate |
-| 5 | 1 | Charmeleon | Charmander | Fire | L16 | — | Candidate |
-| 6 | 1 | Charizard | Charmander | Fire/Flying | L36 | — | Candidate |
-| 7 | 1 | Squirtle | Squirtle | Water | — | — | Candidate |
-| 8 | 1 | Wartortle | Squirtle | Water | L16 | — | Candidate |
-| 9 | 1 | Blastoise | Squirtle | Water | L36 | — | Candidate |
-| 252 | 3 | Treecko | Treecko | Grass | — | — | Candidate |
-| 253 | 3 | Grovyle | Treecko | Grass | L16 | — | Candidate |
-| 254 | 3 | Sceptile | Treecko | Grass | L36 | Finn | Candidate |
-| 255 | 3 | Torchic | Torchic | Fire | — | — | Candidate |
-| 256 | 3 | Combusken | Torchic | Fire/Fighting | L16 | — | Candidate |
-| 257 | 3 | Blaziken | Torchic | Fire/Fighting | L36 | — | Candidate |
-| 258 | 3 | Mudkip | Mudkip | Water | — | — | Candidate |
-| 259 | 3 | Marshtomp | Mudkip | Water/Ground | L16 | — | Candidate |
-| 260 | 3 | Swampert | Mudkip | Water/Ground | L36 | Finn | Candidate |
-| 387 | 4 | Turtwig | Turtwig | Grass | — | — | Candidate |
-| 388 | 4 | Grotle | Turtwig | Grass | L18 | — | Candidate |
-| 389 | 4 | Torterra | Turtwig | Grass/Ground | L32 | — | Candidate |
-| 390 | 4 | Chimchar | Chimchar | Fire | — | — | Candidate |
-| 391 | 4 | Monferno | Chimchar | Fire/Fighting | L14 | — | Candidate |
-| 392 | 4 | Infernape | Chimchar | Fire/Fighting | L36 | — | Candidate |
-| 393 | 4 | Piplup | Piplup | Water | — | — | Candidate |
-| 394 | 4 | Prinplup | Piplup | Water | L16 | — | Candidate |
-| 395 | 4 | Empoleon | Piplup | Water/Steel | L36 | Magnus | Candidate |
-| 650 | 6 | Chespin | Chespin | Grass | — | — | Candidate |
-| 651 | 6 | Quilladin | Chespin | Grass | L16 | — | Candidate |
-| 652 | 6 | Chesnaught | Chespin | Grass/Fighting | L36 | — | Candidate |
-| 653 | 6 | Fennekin | Fennekin | Fire | — | — | Candidate |
-| 654 | 6 | Braixen | Fennekin | Fire | L16 | — | Candidate |
-| 655 | 6 | Delphox | Fennekin | Fire/Psychic | L36 | — | Candidate |
-| 656 | 6 | Froakie | Froakie | Water | — | — | Candidate |
-| 657 | 6 | Frogadier | Froakie | Water | L16 | — | Candidate |
-| 658 | 6 | Greninja | Froakie | Water/Dark | L36 | — | Candidate |
-| 906 | 9 | Sprigatito | Sprigatito | Grass | — | — | Candidate |
-| 907 | 9 | Floragato | Sprigatito | Grass | L16 | — | Candidate |
-| 908 | 9 | Meowscarada | Sprigatito | Grass/Dark | L36 | Nyra | Candidate |
-| 909 | 9 | Fuecoco | Fuecoco | Fire | — | — | Candidate |
-| 910 | 9 | Crocalor | Fuecoco | Fire | L16 | — | Candidate |
-| 911 | 9 | Skeledirge | Fuecoco | Fire/Ghost | L36 | Morrigan | Candidate |
-| 912 | 9 | Quaxly | Quaxly | Water | — | — | Candidate |
-| 913 | 9 | Quaxwell | Quaxly | Water | L16 | — | Candidate |
-| 914 | 9 | Quaquaval | Quaxly | Water/Fighting | L36 | — | Candidate |
+| 1 | 1 | Bulbasaur | Bulbasaur | Grass/Poison | — | — | Required, timing open |
+| 2 | 1 | Ivysaur | Bulbasaur | Grass/Poison | L16 | — | Required, timing open |
+| 3 | 1 | Venusaur | Bulbasaur | Grass/Poison | L32 | — | Required, timing open |
+| 4 | 1 | Charmander | Charmander | Fire | — | Luca | Required, timing open |
+| 5 | 1 | Charmeleon | Charmander | Fire | L16 | — | Required, timing open |
+| 6 | 1 | Charizard | Charmander | Fire/Flying | L36 | — | Required, timing open |
+| 7 | 1 | Squirtle | Squirtle | Water | — | — | Required, timing open |
+| 8 | 1 | Wartortle | Squirtle | Water | L16 | — | Required, timing open |
+| 9 | 1 | Blastoise | Squirtle | Water | L36 | — | Required, timing open |
+| 252 | 3 | Treecko | Treecko | Grass | — | — | Required, timing open |
+| 253 | 3 | Grovyle | Treecko | Grass | L16 | — | Required, timing open |
+| 254 | 3 | Sceptile | Treecko | Grass | L36 | Finn | Required, timing open |
+| 255 | 3 | Torchic | Torchic | Fire | — | — | Required, timing open |
+| 256 | 3 | Combusken | Torchic | Fire/Fighting | L16 | — | Required, timing open |
+| 257 | 3 | Blaziken | Torchic | Fire/Fighting | L36 | — | Required, timing open |
+| 258 | 3 | Mudkip | Mudkip | Water | — | — | Required, timing open |
+| 259 | 3 | Marshtomp | Mudkip | Water/Ground | L16 | — | Required, timing open |
+| 260 | 3 | Swampert | Mudkip | Water/Ground | L36 | Finn | Required, timing open |
+| 387 | 4 | Turtwig | Turtwig | Grass | — | — | Required, timing open |
+| 388 | 4 | Grotle | Turtwig | Grass | L18 | — | Required, timing open |
+| 389 | 4 | Torterra | Turtwig | Grass/Ground | L32 | — | Required, timing open |
+| 390 | 4 | Chimchar | Chimchar | Fire | — | — | Required, timing open |
+| 391 | 4 | Monferno | Chimchar | Fire/Fighting | L14 | — | Required, timing open |
+| 392 | 4 | Infernape | Chimchar | Fire/Fighting | L36 | — | Required, timing open |
+| 393 | 4 | Piplup | Piplup | Water | — | — | Required, timing open |
+| 394 | 4 | Prinplup | Piplup | Water | L16 | — | Required, timing open |
+| 395 | 4 | Empoleon | Piplup | Water/Steel | L36 | Magnus | Required, timing open |
+| 650 | 6 | Chespin | Chespin | Grass | — | — | Required, timing open |
+| 651 | 6 | Quilladin | Chespin | Grass | L16 | — | Required, timing open |
+| 652 | 6 | Chesnaught | Chespin | Grass/Fighting | L36 | — | Required, timing open |
+| 653 | 6 | Fennekin | Fennekin | Fire | — | — | Required, timing open |
+| 654 | 6 | Braixen | Fennekin | Fire | L16 | — | Required, timing open |
+| 655 | 6 | Delphox | Fennekin | Fire/Psychic | L36 | — | Required, timing open |
+| 656 | 6 | Froakie | Froakie | Water | — | — | Required, timing open |
+| 657 | 6 | Frogadier | Froakie | Water | L16 | — | Required, timing open |
+| 658 | 6 | Greninja | Froakie | Water/Dark | L36 | — | Required, timing open |
+| 906 | 9 | Sprigatito | Sprigatito | Grass | — | — | Required, timing open |
+| 907 | 9 | Floragato | Sprigatito | Grass | L16 | — | Required, timing open |
+| 908 | 9 | Meowscarada | Sprigatito | Grass/Dark | L36 | Nyra | Required, timing open |
+| 909 | 9 | Fuecoco | Fuecoco | Fire | — | — | Required, timing open |
+| 910 | 9 | Crocalor | Fuecoco | Fire | L16 | — | Required, timing open |
+| 911 | 9 | Skeledirge | Fuecoco | Fire/Ghost | L36 | Morrigan | Required, timing open |
+| 912 | 9 | Quaxly | Quaxly | Water | — | — | Required, timing open |
+| 913 | 9 | Quaxwell | Quaxly | Water | L16 | — | Required, timing open |
+| 914 | 9 | Quaquaval | Quaxly | Water/Fighting | L36 | — | Required, timing open |
 
 ## Verdant Depths
 
@@ -529,11 +534,20 @@ Evolution is the installed incoming trigger from candidate species, subject to a
 | 772 | 7 | Type: Null | Type: Null | Normal | Choice | Starter paths | Locked path |
 | 773 | 7 | Silvally | Type: Null | Normal | Story + item + level | Starter paths | Locked path |
 
+## Aquatic family • placement pending
+
+Provide access by the time Mantyke needs its party helper. Count this family once when assigning a region.
+
+| Nat. | Gen | Species or form | Family | Types | Incoming | Trainer / story | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 223 | 2 | Remoraid | Remoraid | Water | — | Mantyke helper | Required |
+| 224 | 2 | Octillery | Remoraid | Water | L25 | — | Candidate evolution |
+
 ## Review only
 
 | Nat. | Gen | Species or form | Family | Types | Incoming | Trainer / story | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 330 | 3 | Flygon | Trapinch | Ground/Dragon | — | Draven | Excluded |
+| 330 | 3 | Flygon | Trapinch | Ground/Dragon | — | — | Excluded |
 | 876 | 8 | Indeedee F | Indeedee | Psychic/Normal | — | Selene | Form review |
 
 **Separate original species** — Eternyx, Dragon/Ghost, no evolution, post-game only, approved. No National number allocated.

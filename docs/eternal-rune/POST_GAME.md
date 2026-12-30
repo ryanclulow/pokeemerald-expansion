@@ -354,9 +354,7 @@ Their existence may be connected to ancient power, geothermal activity and Poké
 
 ## 12. Additional Pokémon roster
 
-The Hollow has a working target of approximately 90 additional individual Pokémon species.
-
-This target is provisional.
+The approved flexible target is 90–110 distinct species additional to Aevora. Redistribute suitable candidate families here, potentially including traditional starters through encounters or quests.
 
 The final roster must be reconciled separately from the main regional Pokédex.
 
@@ -729,7 +727,7 @@ New Game Plus should provide a meaningful reason to replay the adventure after c
 * Whether money carries over.
 * Whether cosmetic rewards carry over.
 * Whether achievements carry over.
-* Whether difficulty can be changed.
+* How a new campaign presents its starting difficulty choice. Each confirmed choice stays locked for that playthrough.
 * Whether encounter distributions change.
 * Whether additional Trainer challenges become available.
 * Whether the player can retain a previous legendary partner.

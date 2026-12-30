@@ -6,7 +6,7 @@ The [master design, §§1.2–1.3](MASTER_DESIGN.md) places eight gym challenges
 
 **Approved direction** — Rowan, the first Leader in Mossmere, notices changes in local Bug Pokémon behaviour and woodland habitats. Leaders contribute through expertise, community ties and responsibilities. See [Story §§5–7](STORY.md).
 
-[Specification 05](MASTER_DESIGN.md) approves the eight Leader concepts, signature Pokémon, badges and TM rewards. The Normal rosters give the baseline. Difficult rosters are **Proposed**. Expert sets are **Working designs** subject to legality, engine and balance checks. Heracross’s Rain Dance is explicitly approved. See [difficulty settings](DIFFICULTY_SETTINGS.md).
+[Specification 05](MASTER_DESIGN.md) approves the eight Leader concepts, signature Pokémon, badges and TM rewards. The Normal rosters give the baseline. Difficult rosters are **Proposed** except for the approved Noivern correction. Expert sets are **Working designs** subject to legality, engine and balance checks. Heracross’s Rain Dance is explicitly approved. See [difficulty settings](DIFFICULTY_SETTINGS.md).
 
 ## 1. Gym Challenge structure — APPROVED
 
@@ -31,7 +31,7 @@ All listed TM rewards are retained, including Flamethrower, Ice Beam and Shadow 
 
 ## 2. Difficulty design
 
-[Difficulty settings](DIFFICULTY_SETTINGS.md) owns the proposed restrictions and level curve. See [Expert move checks](BATTLE_REVIEW.md) for per-species compatibility. Normal and Difficult detailed sets remain delegated design work.
+[Difficulty settings](DIFFICULTY_SETTINGS.md) owns the approved restrictions and level curve. See [Expert move checks](BATTLE_REVIEW.md) for per-species compatibility. Normal and Difficult detailed sets remain delegated design work.
 
 ## 3. Gym 1 — Rowan
 
@@ -519,7 +519,7 @@ Aegislash combines offensive and defensive stance changes with priority and Weak
 
 ## 10. Gym 8 — Draven
 
-**Pending conflict** — The [obtainable roster exclusions](REGIONAL_POKEDEX.md) cover Trapinch, Vibrava and Flygon. The original Normal and Difficult teams below retain Flygon pending review. Noivern is a **Proposed** replacement. No opponent-only exception has been approved.
+**Approved** — Noivern replaces Flygon on Normal and Difficult. Preserve the Trapinch family exclusion, ace and remaining roster. Design and test Noivern’s moves, ability and held item during trainer implementation.
 
 - Location: Aevora City
 - Speciality: Dragon
@@ -559,7 +559,7 @@ Draven represents the final major test before the Pokémon League.
 
 | Pokémon | Normal | Difficult |
 | --- | --- | --- |
-| Flygon | 61 | 62 |
+| Noivern | 61 | 62 |
 | Goodra | 62 | 63 |
 | Haxorus | 63 | 64 |
 | Kingdra | 64 | 65 |

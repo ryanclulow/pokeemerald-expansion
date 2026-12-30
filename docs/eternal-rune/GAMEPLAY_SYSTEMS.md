@@ -6,7 +6,7 @@ Allow solo evolution for every obtainable Pokémon with an evolution. Balance [l
 
 **Approved** — Offer [optional partner evolution](LEGENDARY_STARTERS.md) between Gyms 6 and 7. Explain permanent choices before the player commits. See [Eternyx §§5–8](MYTHICAL_GUARDIAN.md) for the approved ability, move, learnset and compatibility.
 
-**Pending** — Mega Evolution access, solo evolution methods and New Game Plus rules.
+**Pending** — Mega acquisition event, individual special evolution triggers and New Game Plus carryover.
 
 ## Legendary partner systems — Approved
 
@@ -16,11 +16,11 @@ Follow [Specification 04](LEGENDARY_STARTERS.md) for protected evolution items, 
 
 **Approved direction** — Support all included evolutions without trading or external games. [Regional Pokédex §§18–20](REGIONAL_POKEDEX.md) lists examples and encounter requirements.
 
-**Proposed** — Use the official Linking Cord for ordinary itemless trades and apply required held items directly for item trades. Special cases need individual review. Preserve legendary item restrictions. The proposed base shiny rate of about 1 in 2,048 remains unapproved. Luca’s shiny Phantump is a separate narrative encounter.
+**Approved** — Use Linking Cords and suitable evolution items, including Cord alternatives for Shelmet and Karrablast. Make Remoraid obtainable for Mantyke. Validate each special condition individually and protect legendary items.
 
 ## New Game Plus — Approved feature
 
-[Post-game §25](POST_GAME.md) requires explicit confirmation before resetting story progress. Explain every loss and retention. Validate save structure, flags and compatibility. Unlocks, carryover, separate save preservation and difficulty changes remain **Pending**. Any exception to starter exclusivity requires separate approval.
+[Post-game §25](POST_GAME.md) requires explicit confirmation before resetting story progress. Explain every loss and retention. Validate save structure, flags and compatibility. Unlocks, carryover, separate save preservation and new campaign setup remain **Pending**. Any exception to starter exclusivity requires separate approval.
 
 ---
 
@@ -77,7 +77,7 @@ Validate the installed pokeemerald-expansion configuration before making impleme
 
 ## 8. Mega Evolution — APPROVED
 
-Mega Evolution is an intended feature of Pokémon Eternal Rune.
+Unlock player Mega Evolution between Gyms 5 and 6. Verify engine configuration before use.
 
 Champion Finn’s Mega Absol is a significant intended application of this mechanic.
 
@@ -87,7 +87,7 @@ Preserve official Mega Evolution species, abilities and statistical changes.
 
 **Pending decisions include**
 
-* Player unlock timing.
+* Exact acquisition event within the approved window between Gyms 5 and 6.
 * Key Stone acquisition.
 * Mega Stone distribution.
 * Available Mega Evolution species.
@@ -143,14 +143,11 @@ Do not invent custom moves for existing Pokémon.
 
 Eternyx alone learns Eternal Rune through normal progression at level 77. Preserve Move Reminder access and standard copying rules. This special Ghost attack has 100 power, 100% accuracy, 5 PP and a 30% chance to lower Special Defense by one stage. Filter reduces standard 2× weaknesses to 1.5×. Preserve Recover at level 63. See [authoritative mechanics](MYTHICAL_GUARDIAN.md).
 
-## 12. Experience Share and training — PROPOSED
+## 12. Experience Share and training
 
-The game should reduce unnecessary repetitive training.
+**Approved** — Party-wide Experience Share with an on/off setting. Verify XP distribution to participants and reserves, persistence, starter balance, progression and optional cap interactions on every difficulty.
 
-**Potential features include**
-
-* Modern party-wide Experience Share.
-* An option to disable Experience Share.
+**Additional training proposals**
 * Accessible Trainer rematches.
 * Appropriate experience rewards.
 * Late-game training opportunities.
@@ -206,7 +203,7 @@ Players should be able to obtain supported evolutionary forms through single-pla
 * External hardware.
 * Online services.
 
-Use the proposed Linking Cord and appropriate evolution-item alternatives where suitable.
+Use the Linking Cord and appropriate evolution-item alternatives where suitable.
 
 Provide accessible solutions for unusual evolution requirements.
 
@@ -216,18 +213,18 @@ Unique legendary starter evolution requirements remain governed by LEGENDARY_STA
 
 Evolution items required for ordinary Pokémon should not be permanently missable.
 
-## 15. Traversal and HM systems — PENDING
+## 15. HM-free traversal — APPROVED
 
-The game should support meaningful environmental progression without unnecessarily restricting team composition.
+Require all three conditions for each use. The player has the HM or equivalent unlock, has the required Badge or story permission, and carries at least one compatible Pokémon. Compatibility alone suffices for the party check. Teaching the move for battle remains optional.
 
-Evaluate alternatives to traditional mandatory HM moves occupying permanent Pokémon moveslots.
+On interacting with an obstacle, automatically offer the action and name the compatible Pokémon. Check the same gates for relevant menu actions, including destination restrictions. Explain the specific missing unlock, permission or party compatibility. Test each missing condition, cancellation, party changes, return paths and premature shortcuts.
 
-**Potential approaches include**
+Introduce the system through a Bramblewick NPC. Repeat the explanation in context at the first unlock and give short reminders at later unlocks. Provide a repeatable explanation later in the adventure. Example text for GBA window testing follows.
 
-* Badge-based field abilities.
-* Key-item-based traversal.
-* Field moves usable without occupying a battle moveslot.
-* Conventional HMs with improved accessibility.
+> Once you have Cut and the right Badge, a partner that can learn Cut can clear trees. You can keep all four battle moves!
+
+> Aron can use Rock Smash here. Break the rock?
+
 
 **Potential traversal capabilities include**
 
@@ -239,7 +236,7 @@ Evaluate alternatives to traditional mandatory HM moves occupying permanent Pok�
 * Underwater exploration.
 * Fast travel.
 
-The exact traversal system remains pending.
+Exact abilities, compatible parties and permission gates require route review.
 
 Traversal requirements must be integrated into the regional route graph.
 
@@ -293,9 +290,7 @@ Avoid using excluded evolutionary families as placeholder encounters in final Et
 
 Ordinary shiny Pokémon should remain rare and exciting.
 
-A base shiny rate of 1 in 2,048 has been proposed.
-
-The final rate remains pending.
+**Approved** — Base shiny probability of 1 in 2,048. Verify the effective unmodified probability in encounter generation and test each modifier separately and together. Preserve shiny eligibility for Eternyx.
 
 **Evaluate**
 
@@ -330,7 +325,7 @@ A dedicated automated Nuzlocke mode has not yet been approved.
 * First-encounter tracking.
 * Fainted Pokémon restrictions.
 * Mandatory nicknames.
-* Optional level caps.
+* Tracking compliance with voluntarily selected caps.
 * Encounter area tracking.
 * Challenge completion records.
 
@@ -344,7 +339,7 @@ The owner wants players to have meaningful opportunities to complete monotype ch
 
 The regional roster should provide broad early-game type diversity.
 
-Where practical, each of the 18 Pokémon types should have an obtainable representative before or around the first Gym.
+All 18 types must be obtainable before Rowan, counting current types only.
 
 Do not sacrifice game balance or environmental consistency solely to satisfy this objective.
 
@@ -415,7 +410,7 @@ Do not risk existing player save data through an inadequately tested reset syste
 
 ## 24. Accessibility and player communication
 
-Important game mechanics should be clearly explained.
+**Approved** — Explain custom systems in game with concise contextual prompts and repeatable help. Avoid repeated interruptions. Cover Linking Cords and other solo alternatives, protected progression items, optional level caps, Experience Share, Mega Evolution and the Echo Trial. Explain permanent consequences before asking for confirmation.
 
 **Particular attention should be given to**
 

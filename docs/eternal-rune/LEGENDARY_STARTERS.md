@@ -575,7 +575,7 @@ During implementation, check species, abilities and moves against installed repo
 
 ## Regional completion
 
-The two unchosen families remain unavailable in a normal playthrough. [Regional Pokédex completion](REGIONAL_POKEDEX.md) must still be possible. The exact completion rule remains **Pending**. Traditional starter candidates include Kanto, Hoenn, Sinnoh, Kalos and Paldea. Luca retains Charmander regardless of selection.
+Keep the two unchosen legendary families unavailable during a normal playthrough. Use [path-aware caught registration](REGIONAL_POKEDEX.md), exempting alternative evolutions and Echo conversion. All 15 traditional families across Kanto, Hoenn, Sinnoh, Kalos and Paldea remain in the adventure. Luca retains Charmander.
 
 ## Echo Trial safeguards
 

@@ -20,7 +20,7 @@ Five prefix runs on temporary copies of the headless test ELF passed all 34 case
 
 Check the [candidate register](SPECIES_REGISTER.md) and [Expert sets](BATTLE_REVIEW.md) against their counting and compatibility assumptions before revising them. Run the documentation index check from the repository root with `python3 .github/docs_validate/inclusive_summary.py`. Check relative links, table widths, staged paths and whitespace before commit. Keep binaries and local analysis files out of version control.
 
-The 28 topic files passed the index check. All 388 relative link targets exist and 99 tables have consistent column counts. Independent National number counts reproduced 328, 373 and 381 surface scenarios and 37 additional Hollow species.
+The original 28 topic files passed the index check. All 388 relative link targets exist and 99 tables have consistent column counts. Independent National number counts reproduced 328, 373 and 381 surface scenarios and 37 additional Hollow species.
 
 ## Full suite on unchanged engine sources
 
@@ -46,3 +46,9 @@ The headless runner reported 6,110 total, including 5,690 passed, 18 known failu
 - Neutralizing Gas fainting as Discharge's ally restores Sheer Force before opposing secondary effects
 - Neutralizing Gas fainting as Discharge's foe allows 30% paralysis on the attacker's ally
 - Sleep Clause: Sleep clause is deactivated when a sleeping mon is sent out and transforms into a mon with Insomnia / Vital spirit
+
+## Final owner update
+
+The incremental default build passed again at 27,102,352 occupied ROM bytes. Targeted headless checks passed Mega Evolution (5) and Filter (1). The full suite above is the preceding Task 002 run on the same engine sources. This documentation-only follow-up did not repeat the full suite or playtest unimplemented features. No new failures were observed.
+
+Final documentation checks covered 28 pages, 402 local link targets and 100 tables. The candidate register includes all 18 immediate types before Rowan and 45 species across 15 traditional families. Encounter rates and playability still require testing.

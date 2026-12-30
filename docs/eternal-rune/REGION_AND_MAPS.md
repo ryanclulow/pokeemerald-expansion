@@ -923,7 +923,7 @@ See [Regional Pokédex §§4–12](REGIONAL_POKEDEX.md) for the full candidate l
 | Runehaven and ancient ruins — Between Gyms 6 and 7 | ancient temples, historical settlements, abandoned structures, atmospheric woodland, archaeological sites, forgotten chambers |
 | Aevora City and Victory Road — Between Gym 7 and the League | mountain routes, remote caves, high-level wilderness, ancient structures, challenging trainer routes, victory road |
 
-Consider Houndour, Fletchling and Shroomish before Rowan. Aim for all 18 types by or around Gym 1 where practical, counting only accessible typings. Review Aron, Swinub, Applin and Amaura as possible early additions. Reconcile Amaura with Frostveil before placement.
+Consider Houndour, Fletchling and Shroomish before Rowan. Ensure all 18 types are obtainable before Rowan, including Aron, Swinub and Applin. Amaura remains optional pending Frostveil review. Include the Bramblewick traversal tutor and map all [field ability gates](GAMEPLAY_SYSTEMS.md), prompts and return paths.
 
 Consider fossil restoration in Flintfall, repeatable rare Eevee encounters and appliance access for Rotom around Verdant City. Distinguish fishing, shallows, Surf, offshore and underwater habitats at Tidecross. Avoid random individual fishing tiles for Feebas. Spread late-game families across optional areas, backtracking routes and The Hollow where appropriate.
 

@@ -127,7 +127,7 @@ Use modern official battle mechanics where supported by the expansion and includ
 
 ## 3.4 Pokédex and visual direction
 
-Curate Pokémon from Generations I–IX with selected regional forms. **Design target** — approximately 250–300 species in the main [regional Pokédex](REGIONAL_POKEDEX.md), plus a separate post-game selection. The final numbered roster and count remain **Pending**.
+Curate Pokémon from Generations I–IX with selected regional forms. **Design target** — approximately 300–320 species in the main [regional Pokédex](REGIONAL_POKEDEX.md), plus 90–110 additional Hollow species for approximately 390–430 combined. These targets are flexible. The final numbered roster and count remain **Pending**.
 
 Prioritise early type diversity, distinct encounter tables, Nuzlocke and monotype viability, a balance of one-, two- and three-stage families and rewarding rare encounters.
 
@@ -232,17 +232,17 @@ The Expert sets are working designs. Preserve the approved Heracross Rain Dance 
 
 Finn’s reveal beside Absol recalls the Bramblewick rescue. His six companions remain Swampert, Togekiss, Arcanine, Sceptile, Dragalge and Absol on every difficulty. The intended battle starts Absol in ordinary form and uses supported Mega Evolution on all settings. Only Mega Absol has Magic Bounce here. Ordinary Absol’s ability remains **Pending**.
 
-**Working designs** — Detailed sets require technical validation and playtesting. Target a main-game finish around levels 78–80. [League rules](DIFFICULTY_SETTINGS.md), dialogue and [rematches after progress in The Hollow](POST_GAME.md) remain **Proposed**. The approved battle order stands independently of the proposed rules.
+**Working designs** — Detailed sets require technical validation and playtesting. Target a main-game finish around levels 78–80. Dialogue and [rematches after progress in The Hollow](POST_GAME.md) remain **Proposed**. Apply the approved order and [difficulty rules](DIFFICULTY_SETTINGS.md).
 
 # 9. Design Specification 07 — Regional Pokédex and wild encounters
 
-**Approved** — Target approximately 250–300 individual main-game species including evolutionary stages. Exclude the Zubat, Tentacool, Bagon and Trapinch families from the obtainable regional roster. Include Drilbur’s family, both Nidoran lines and the Tyrunt fossil line. Early requests and their evolutions are listed in [Regional Pokédex §2](REGIONAL_POKEDEX.md). Aim for broad early type access and distinct habitats.
+**Approved** — Target approximately 300–320 individual main-game species including evolutionary stages. Exclude the Zubat, Tentacool, Bagon and Trapinch families from the obtainable regional roster. Include Drilbur’s family, both Nidoran lines and the Tyrunt fossil line. Early requests and their evolutions are listed in [Regional Pokédex §2](REGIONAL_POKEDEX.md). Ensure all 18 types before Rowan and distinct habitats.
 
-**Pending conflict** — [Draven](GYM_LEADERS.md) still uses Flygon on Normal and Difficult. Noivern is proposed only.
+**Approved** — [Draven](GYM_LEADERS.md) uses Noivern on Normal and Difficult. Preserve all other slots and levels.
 
-**Candidates** — Preserve the [geographical lists](REGION_AND_MAPS.md), including all five traditional starter groups under consideration, and a separate [Hollow roster](POST_GAME.md) targeting about 90 additional species. The [candidate audit](DESIGN_AUDIT.md) counts 328 surface species before starter additions and 37 extra Hollow species. Final selection and completion rules across exclusive paths remain open.
+**Approved** — Keep all 15 traditional starter families across the adventure, including possible post-game exclusives. Move suitable [candidates](SPECIES_REGISTER.md) to The Hollow before cutting lines. Ensure all 18 types before Rowan with Aron, Swinub and Applin. Use path-aware solo caught registration, exempting exclusive alternatives, Echo conversion, form collections, shinies and Megas. Exact masks and rewards remain open.
 
-**Approved direction** — Support solo evolution. The Linking Cord and direct use of trade items are proposals. See [Gameplay systems](GAMEPLAY_SYSTEMS.md) for open decisions.
+**Approved** — Linking Cords include Shelmet and Karrablast. Provide appropriate evolution items and aquatic Remoraid for Mantyke. Verify other special cases individually.
 
 # 10. Design Specification 08 — Aevora and exploration
 
@@ -262,13 +262,17 @@ The optional [Echo Trial](LEGENDARY_STARTERS.md) offers one permanent conversion
 
 **Approved feature** — New Game Plus requires explicit confirmation and a clear account of retained and lost progress. Unlocks and carryover remain **Pending**. Preserve starter exclusivity.
 
-**Proposed** — Approximately 90 additional species, encounter candidates, rematch plans, progression bands and completion milestones require review. See [Post-game §§1–29](POST_GAME.md) for details and technical checks.
+**Proposed** — Encounter candidates, rematch plans, progression bands and completion milestones require review. See [Post-game §§1–29](POST_GAME.md) for details and technical checks.
 
 # 12. Design Specification 10 — Gameplay, technical requirements and roadmap
 
 **Approved** — Normal, Difficult and Expert affect major battles. Reward tactical decisions and respect the player’s time. Preserve official Pokémon data and the specified starter exceptions. Support solo evolution, manual Nuzlocke and monotype challenges. Mega Evolution and New Game Plus are approved. Their availability and carryover rules remain open.
 
-**Proposed or pending** — Battle restrictions, level caps, training aids, traversal, cosmetics and automated challenge modes. No automatic scaling is authorised. Detailed Trainer configurations are delegated. Major creative or balance changes return to the owner.
+**Approved** — Lock [difficulty](DIFFICULTY_SETTINGS.md) at the start. Apply the approved style, healing, held item, AI and boss rules with optional caps in every mode. Protect all evolution windows. Offer switchable party-wide Experience Share, base shiny odds of 1 in 2,048 including shiny eligibility for Eternyx, and player Mega Evolution between Gyms 5 and 6. Preserve Finn’s Mega Absol.
+
+Use [HM-free traversal](GAMEPLAY_SYSTEMS.md) with unlock, permission and party compatibility. Explain custom systems in game and irreversible consequences before confirmation. Support fresh Eternal Rune saves with [version and integrity safeguards](TECHNICAL_REQUIREMENTS.md).
+
+**Pending** — Enforcement details, other training aids, cosmetics and automated challenge modes. No automatic scaling is authorised. Detailed Trainer configurations are delegated. Major creative or balance changes return to the owner.
 
 The [roadmap](ROADMAP.md) covers milestones 0–10. The [technical register](TECHNICAL_REQUIREMENTS.md) includes all nine starter and difficulty combinations. The [Eternyx specification](MYTHICAL_GUARDIAN.md) now governs the guardian’s design. Task 002 is prepared for review. Merge and implementation await the owner.
 

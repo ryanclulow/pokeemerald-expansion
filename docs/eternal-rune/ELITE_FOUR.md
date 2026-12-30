@@ -15,7 +15,7 @@
 
 Each member has an identity and responsibilities beyond battling.
 
-[Specification 06](MASTER_DESIGN.md) · [Characters](CHARACTERS.md) · [League palace](REGION_AND_MAPS.md) · [Levels and proposed rules](DIFFICULTY_SETTINGS.md) · [Rematches](POST_GAME.md)
+[Specification 06](MASTER_DESIGN.md) · [Characters](CHARACTERS.md) · [League palace](REGION_AND_MAPS.md) · [Levels and difficulty rules](DIFFICULTY_SETTINGS.md) · [Rematches](POST_GAME.md)
 
 **Approved** — Character concepts and battle order. The team configurations require testing. Dialogue remains **Proposed**. See [Champion Finn](CHAMPION.md) for the final battle.
 

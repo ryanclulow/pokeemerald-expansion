@@ -169,7 +169,7 @@ The baseline is measured. Feature-level budgets and mitigations remain open. Tim
 | Risk | Check | Review point |
 | --- | --- | --- |
 | ROM and working memory | Track build size, memory headroom and peak resource use | 3 and each content expansion |
-| Save capacity and persistence | Budget flags and saved fields, round-trip each starter path and retain compatibility | 3, before changing save layout |
+| Save capacity and persistence | Budget flags and saved fields, round-trip each starter path and verify version handling | 3, before changing save layout |
 | Expansion compatibility and modern mechanics | Inspect enabled features, agree generation rules and test interactions including Mega Evolution | 3 and before League work |
 | AI and dynamic Trainer battles | Test team selection, switching, items and setup across the nine combinations | 3–7 |
 | Sprites, tilesets and maps | Measure graphics storage, palettes, map limits and transitions in the demo | 4 and before scaling up |
@@ -193,3 +193,9 @@ Use the [asset register, capacity questions and test checklist](MYTHICAL_GUARDIA
 | Important | 6.153 MiB remaining and shared graphics/cry dependencies | M4 onward. Compare ELF/map deltas and peak runtime measurements, then forecast before adding environments. |
 | Important | Unverified move sources and coupled AI decisions | Before each boss. Review [set exceptions](BATTLE_REVIEW.md), then playtest all three tiers. |
 | Minor | Text fit and cosmetics | Review worst-case prompts and overlays before asset lock. |
+
+## Approved save policy and proposed acceptance tests
+
+Support new Eternal Rune playthroughs. Original Emerald save compatibility is unnecessary. Maintain separate development fixtures and preserve backup sectors exclusively for recovery. Never interpret the backup as a second campaign. Resolve the [SaveBlock3 checksum concern](CAPACITY.md) before placing critical progression there.
+
+For Task 003, design an explicit format identity and version before storing new fields. Distinguish blank storage from unsupported, newer, corrupt or interrupted saves. Refuse unsafe loads with clear recovery information. Never silently overwrite, reinterpret or corrupt incompatible data. Test future Eternal Rune migrations on copies, validate the result before committing it, retain a recoverable source and verify failure leaves the original intact. Confirm old and current version behaviour on every layout change.

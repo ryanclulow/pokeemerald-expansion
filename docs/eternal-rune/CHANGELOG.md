@@ -2,13 +2,14 @@
 
 ## Unreleased — Task 002 (ready for owner review)
 
+- Incorporated owner approvals for roster targets, Noivern, completion, early habitats, difficulty, party XP, shiny odds, traversal, in-game guidance, solo evolution, Mega timing and save safety. Updated the Task 003 proposal and kept encounter allocation open.
 - Consolidated eleven specifications. Added the [audit](DESIGN_AUDIT.md), decision registers, roster and move evidence, [capacity](CAPACITY.md), [feature matrix](FEASIBILITY.md), [next task proposal](TASK_003.md) and [validation](VALIDATION.md). No gameplay changes or ID allocations.
 
 - [Specification 11](MYTHICAL_GUARDIAN.md) confirms Eternyx as the permanent name, approves the guardian design and distinguishes the main-story victory from the final restoration. Encounter implementation remains proposed.
 - Recorded Specification 10, the [roadmap](ROADMAP.md), [technical requirements](TECHNICAL_REQUIREMENTS.md), [guardian brief](MYTHICAL_GUARDIAN.md) and [outstanding decisions](DESIGN_DECISIONS.md).
 - Recorded [Specification 09](POST_GAME.md), clarifying Hollow access, partner protections, replay safeguards and provisional post-game progression.
 - Recorded [Specification 08](REGION_AND_MAPS.md), including settlement profiles, exploration principles, provisional locations and pre-construction requirements.
-- Recorded [Specification 07](REGIONAL_POKEDEX.md), preserving all encounter candidates, explicit roster decisions and the unresolved Draven/Flygon conflict.
+- Recorded [Specification 07](REGIONAL_POKEDEX.md), preserving all encounter candidates, explicit roster decisions and the original Draven/Flygon conflict (now resolved).
 - Recorded [Specification 06](ELITE_FOUR.md), including [Finn’s team and reveal](CHAMPION.md), working battle sets, proposed rules and rematches.
 - Recorded [Specification 05](GYM_LEADERS.md), including Gym concepts, rewards, progression, working battle sets and future validation requirements.
 - Recorded [Specification 04](LEGENDARY_STARTERS.md), including exact learnsets, evolution conditions, item protections, Memories, Echo Trial and future testing requirements.

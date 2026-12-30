@@ -6,7 +6,7 @@
 
 **Approved** — Finn enjoys exploring Aevora without recognition. Present him as a curious, capable travelling Trainer. Shared exploration and conversations about disturbances can build trust. Avoid an all-knowing mentor role or repeated rescues. His exceptional skill should show in the title battle.
 
-[Specification 06](MASTER_DESIGN.md) · [Characters](CHARACTERS.md) · [League palace](REGION_AND_MAPS.md) · [Levels and proposed rules](DIFFICULTY_SETTINGS.md) · [Rematches](POST_GAME.md)
+[Specification 06](MASTER_DESIGN.md) · [Characters](CHARACTERS.md) · [League palace](REGION_AND_MAPS.md) · [Levels and difficulty rules](DIFFICULTY_SETTINGS.md) · [Rematches](POST_GAME.md)
 
 Finn’s six partners are **Approved**. Levels are progression targets. Detailed sets require [technical validation](ELITE_FOUR.md). See [Story](STORY.md) for the recurring encounters.
 

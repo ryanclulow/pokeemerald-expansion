@@ -19,3 +19,15 @@ The linked domain documents govern details. This register records the approved s
 | 11 | Eternyx, Dragon/Ghost, Runic Sentinel, Filter, locked 680 stats, Eternal Rune, specified learnset, compatibility foundation, restoration independent of capture | [Guardian](MYTHICAL_GUARDIAN.md) |
 
 **Repository scope** — Work inside the independent fork. Preserve authorship and licence notices, [build safeguards](BUILD_SAFETY.md) and the original working baseline. No automatic merges or publication of playable binaries.
+
+## Final owner approvals • Task 002
+
+The owner accepts the [capacity baseline](CAPACITY.md) and [audit findings](DESIGN_AUDIT.md). These decisions supersede earlier proposals.
+
+- [Pokédex](REGIONAL_POKEDEX.md) — Flexible targets of 300–320 Aevora and 90–110 additional Hollow species, approximately 390–430 combined. Retain all 15 traditional families, allowing post-game exclusives. Redistribute before removing. Protect boss dependencies and legendary exclusivity. Use solo, path-aware caught registration without alternate paths, conversion or variant collection requirements.
+- [Encounters](SPECIES_REGISTER.md) — All 18 types before Rowan, including Aron, Swinub and Applin. Make Remoraid available for Mantyke and track Octillery. Provide Linking Cords including Shelmet and Karrablast, plus suitable evolution items. Check special cases individually.
+- [Draven](GYM_LEADERS.md) — Noivern at 61/62 on Normal/Difficult. Keep the Trapinch line excluded.
+- [Difficulty](DIFFICULTY_SETTINGS.md) — Lock at the start. Normal, Difficult and Expert use Switch/Set/Set, allowed/two/zero trainer-battle healing uses, standard/advanced/advanced AI and standard/stronger/coordinated bosses. Held items and optional caps are available in all modes. No mandatory caps or blocked evolution windows.
+- [Gameplay](GAMEPLAY_SYSTEMS.md) — Switchable party-wide Experience Share, base shiny probability 1 in 2,048, shiny-eligible Eternyx, Mega unlock between Gyms 5 and 6 and Finn’s Mega Absol. Field actions require unlock, permission and a compatible party member without requiring a taught move. Provide contextual prompts, Bramblewick introduction and repeatable help. Explain custom mechanics and warn before permanent choices.
+- [Save safety](TECHNICAL_REQUIREMENTS.md) — Fresh Eternal Rune starts, isolated fixtures, versioned saves, safe migration and rejection. Preserve recovery storage. Resolve Block 3 integrity before critical use.
+- [Engineering priorities](TASK_003.md) — Verify trainer allocation, variant lookup, persistent state, partner progression, resource use and incremental tests. Retain all major features and defer resource pruning.

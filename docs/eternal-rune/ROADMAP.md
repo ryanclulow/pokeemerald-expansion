@@ -8,18 +8,18 @@ All eleven specifications are documented. The [audit](DESIGN_AUDIT.md) and [capa
 | --- | --- |
 | 0–1 | Historical setup and fork safeguards. Verify head, default build, baseline failures and no binary publication. |
 | 2 | Check domain references, registers, roster arithmetic and evidence. Owner reviews documentation before merge. |
-| 3 | State contract → difficulty → partner assignment → starter moves → one trainer fixture. Demonstrate all nine combinations with save and reload. |
-| 4A | Bramblewick spawn, home, laboratory access and an early route. Walk all connections and return after saving. |
+| 3 | Fresh-save version and recovery contract → trainer IDs and flag audit → locked difficulty → partner assignment → starter moves → one trainer fixture. Demonstrate all nine combinations with save and reload. |
+| 4A | Bramblewick spawn, home, laboratory access and an early route. Include the Bramblewick field ability explanation. Walk all connections and return after saving. |
 | 4B | Noninteractive Finn and Absol rescue before a gift. Confirm empty-party safety, no identity leak and one-time scene. |
 | 4C | Elowen, Ash, Cade and Luca. Recheck all partner assignments, cancellation and duplicate prevention. |
-| 4D | Woodland and spring disturbance, distinct encounters, healing, return shortcuts and Mossmere. Test loss, backtracking, reload and ordinary team viability. |
-| 4E | Rowan’s Gym. Verify three parties, first badge, non-missable U-turn and no mandatory rare counter. Play through all nine paths in emulator and measure resource deltas. |
+| 4D | Woodland and spring disturbance, distinct encounters, healing, return shortcuts and Mossmere. Check all 18 types before Rowan, including Aron, Swinub and Applin. Test loss, backtracking, reload and ordinary team viability. |
+| 4E | Rowan’s Gym. Verify battle policy, optional caps, XP sharing and manual challenge starts. Verify three parties, first badge, non-missable U-turn and no mandatory rare counter. Play through all nine paths in emulator and measure resource deltas. |
 | 5 | One settlement and connecting route per increment through Gyms 2–4. Check traversal gates, quest returns and all difficulty variants. |
-| 6 | Test Gyms 5–8 individually. Separately test five final starter branches, delayed evolution, item loss, then the Foundation climax. |
+| 6 | Test Gyms 5–8 individually. Unlock Mega Evolution between 5 and 6. Separately test five final starter branches, delayed evolution, item loss, then the Foundation climax. |
 | 7 | Victory Road, each League party, ordinary Absol to Mega Absol, Finn reveal, Hall of Fame and first credits. Verify post-League save returns. |
-| 8 | Test each biome and shortcut, then seal objectives, Echo eligibility, guardian trial, capture retries and both ending states. |
+| 8 | Reconcile 90–110 additional species, including redistributed families. Test each biome and shortcut, then seal objectives, Echo eligibility, guardian trial, capture retries and both ending states. |
 | 9 | Separate rematches, hidden opponent and optional rewards. Isolate New Game Plus until migration and failure recovery pass on copied saves. |
-| 10 | Replay every path, confirm completion, performance and budgets, compare regression results and review asset provenance. |
+| 10 | Replay every path, verify path-aware solo completion and rewards, performance and budgets, compare regression results and review asset provenance. |
 
 Before large-scale implementation, prepare the [regional overview, connectivity graph and map register](REGION_AND_MAPS.md) and review the graph. Check Porymap and the installed engine limits. Dates, release scope and precise demo boundary remain open.
 
@@ -118,7 +118,7 @@ Create a playable opening section.
 * Early routes.
 * First environmental disturbances.
 * Mossmere.
-* Rowan’s Gym.
+* Rowan’s Gym. Verify battle policy, optional caps, XP sharing and manual challenge starts.
 
 The demonstration should be playable in the owner’s GBA emulator.
 

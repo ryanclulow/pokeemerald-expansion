@@ -2,13 +2,15 @@
 
 [Specification 07](MASTER_DESIGN.md) preserves the complete candidate lists for review. Sections 1–2 establish priorities and explicit decisions. Candidate locations and families do not establish availability. See the [geographical index](REGION_AND_MAPS.md), [starter restrictions](LEGENDARY_STARTERS.md) and [post-game](POST_GAME.md).
 
-The [candidate register](SPECIES_REGISTER.md) and [count scenarios](DESIGN_AUDIT.md) document the first reconciliation. **Pending** — Final cuts, numbering, acquisition routes and completion rules. Check [Gym Leaders](GYM_LEADERS.md), [Elite Four](ELITE_FOUR.md) and [Champion Finn](CHAMPION.md) alongside companions, Aether Trainers and story encounters. Document temporary and permanent exceptions.
+The [candidate register](SPECIES_REGISTER.md) and [count scenarios](DESIGN_AUDIT.md) document the first reconciliation. **Pending** — Final distribution, numbering, acquisition routes, completion masks and rewards. Check [Gym Leaders](GYM_LEADERS.md), [Elite Four](ELITE_FOUR.md) and [Champion Finn](CHAMPION.md) alongside companions, Aether Trainers and story encounters. Document temporary and permanent exceptions.
 
 ## 1. Regional Pokédex philosophy — APPROVED
 
 Pokémon Eternal Rune will feature a carefully curated regional Pokédex containing Pokémon from Generations I–IX.
 
-The intended regional Pokédex size is approximately 250–300 individual Pokémon species, including evolutionary stages.
+Flexible targets count distinct species, including evolutionary stages, once across forms. Aim for 300–320 in Aevora and 90–110 additional in The Hollow, approximately 390–430 combined. Move suitable families underground before considering removal. Preserve boss dependencies, early variety and legendary exclusivity.
+
+**Approved completion** — Count caught registration on the chosen storyline, including previously caught species no longer owned. Exempt unavailable legendary paths and mutually exclusive evolutions. Never require both branches, Echo conversion, every regional form, shiny variants or Mega Evolution. Every required entry must be obtainable solo. Define masks and rewards after availability review.
 
 The Hollow will feature additional Pokémon through a separate post-game roster.
 
@@ -70,15 +72,9 @@ Include their appropriate evolutionary stages in the regional roster.
 
 Do not silently reintroduce excluded families during encounter development.
 
-### Pending conflict with Draven’s team
+### Draven’s roster — APPROVED
 
-Draven’s original Normal and Difficult teams contain Flygon.
-
-This conflicts with the decision to remove the Trapinch evolutionary family.
-
-Noivern has been proposed as a replacement.
-
-Record this as a pending reconciliation decision rather than silently changing Draven’s approved team.
+[Draven](GYM_LEADERS.md) uses Noivern on Normal and Difficult. Keep the Trapinch family excluded.
 
 ## 3. Candidate roster status
 
@@ -99,7 +95,7 @@ The eight surface lists alone contain 328 unique National numbers under the audi
 * Separate main-game and post-game availability.
 * Identify conflicts with approved exclusions.
 * Produce an accurate species count.
-* Recommend reductions where necessary.
+* Prioritise redistribution to The Hollow.
 
 Explicitly approved inclusions and exclusions take priority over unconfirmed candidate selections.
 
@@ -184,20 +180,15 @@ Avoid making every early encounter a three-stage evolutionary family.
 
 The owner wants meaningful opportunities for monotype and Nuzlocke challenges.
 
-Where practical, provide access to at least one Pokémon representing each of the 18 types before or around the first Gym.
+Make all 18 types obtainable before Rowan using immediate typings. This does not guarantee a complete monotype team at that stage.
 
-This is a design objective rather than a confirmed guarantee that every type will have a fully viable team before Gym 1.
+**Approved before Rowan**
 
-**Potential early additions for underrepresented types**
+* Aron supplies Steel and Rock.
+* Swinub supplies Ice and Ground.
+* Applin supplies Grass and Dragon.
 
-* Aron for Steel and Rock.
-* Swinub for Ice and Ground.
-* Applin for Grass and Dragon.
-* Amaura for Rock and Ice.
-
-These additions remain candidates.
-
-Their encounter rarity, evolutionary timing and environmental suitability require review.
+Select credible habitats and balanced rates. Playtest ordinary teams, distinct manual Nuzlocke encounter areas and each monotype start. Amaura remains a candidate subject to Frostveil review.
 
 Do not introduce excessively powerful fully evolved wild Pokémon merely to satisfy early type coverage.
 
@@ -509,7 +500,7 @@ Some late-game Pokémon may become available through backtracking and newly unlo
 
 The legendary starter selection does not prevent traditional starter Pokémon from appearing elsewhere in Aevora.
 
-The following five starter generations form the current candidate selection.
+Keep all five groups below across the complete adventure. Some families may be exclusive to post-game quests or encounters.
 
 ### Kanto
 
@@ -540,7 +531,7 @@ The following five starter generations form the current candidate selection.
 * Sprigatito → Floragato → Meowscarada.
 * Fuecoco → Crocalor → Skeledirge.
 * Quaxly → Quaxwell → Quaquaval.
-
+The Kalos group includes Froakie.
 The Kalos starters were added to the candidate selection following the owner’s question about Froakie’s generation.
 
 The complete selection represents 15 evolutionary families and 45 individual species.
@@ -557,7 +548,7 @@ Traditional starters should feel like meaningful discoveries.
 
 Do not distribute every traditional starter as a free gift during the opening hours.
 
-The final selection of starter families, acquisition methods and locations remains subject to regional Pokédex reconciliation.
+Acquisition methods, timing and locations remain open.
 
 Luca’s Charmander remains approved regardless of the final traditional starter distribution.
 
@@ -589,7 +580,7 @@ The Hollow should contain Pokémon that are unavailable, exceptionally rare or r
 
 The underground environment should provide a genuine sense of discovery.
 
-The current working target is approximately 90 additional individual species, subject to reconciliation.
+The approved flexible target is 90–110 additional distinct species.
 
 ### Verdant Depths
 
@@ -689,7 +680,7 @@ The game must allow players to obtain supported evolutionary forms without requi
 
 ### Standard trade evolutions
 
-Use the Linking Cord as the proposed solution for Pokémon that normally evolve through trading without a held item.
+Use the Linking Cord for ordinary trades without a held item.
 
 **Examples**
 
@@ -706,7 +697,7 @@ It is not an original custom item invented for Eternal Rune.
 
 ### Held-item trade evolutions
 
-**Proposed solution**
+**Approved direction** — Provide appropriate evolution item alternatives. Proposed interaction follows.
 
 Allow the appropriate evolution item to be used directly on a compatible Pokémon.
 
@@ -726,7 +717,8 @@ Validate each evolution against supported repository mechanics.
 
 **Provide accessible single-player solutions for Pokémon with unusual evolution requirements, including**
 
-* Shelmet and Karrablast.
+* Shelmet and Karrablast each require a Linking Cord alternative to paired trading.
+* Make Remoraid obtainable in a suitable aquatic habitat in time for Mantyke’s existing party condition. Include Octillery in the candidate register.
 * Finizen.
 * Galarian Yamask.
 * Hisuian regional evolutions.
@@ -735,7 +727,7 @@ Validate each evolution against supported repository mechanics.
 
 Do not assume the standard Linking Cord automatically handles every special evolution.
 
-**Pending** — Exact alternative requirements remain pending.
+**Pending** — Verify individual triggers, alternatives for remaining special cases and access timing.
 
 ### Evolution item availability
 
@@ -778,9 +770,7 @@ The shiny Phantump storyline involving Luca is a specific narrative feature.
 
 Ordinary shiny Pokémon should remain rare and exciting.
 
-A base shiny rate of approximately 1 in 2,048 has been proposed.
-
-This rate is not yet approved as a final gameplay setting.
+**Approved** — Base probability 1 in 2,048. Verify modifiers and preserve shiny eligibility for Eternyx.
 
 **Pending** — Shiny hunting mechanics, potential shiny charms and post-game modifiers remain pending.
 
@@ -834,4 +824,4 @@ Use [regional profiles §§4–14 and route principles §§18–20](REGION_AND_M
 
 ## Hollow reconciliation
 
-Cross-check [Specification 09 §§5–16](POST_GAME.md) for environment-specific candidates. Count all evolutionary stages and track alternate forms separately. The target of about 90 additional species is provisional. Neither ancient Paradox encounters nor time travel is established. The unchosen starter families remain unavailable.
+Cross-check [Specification 09 §§5–16](POST_GAME.md) for environment-specific candidates. Count all evolutionary stages and track alternate forms separately. The flexible target is 90–110 additional species. Neither ancient Paradox encounters nor time travel is established. The unchosen legendary starter families remain unavailable.
